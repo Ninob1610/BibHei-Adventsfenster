@@ -4,23 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adventsfenster Heidenfeld</title>
+<meta name="description" content="Adventsfenster in Heidenfeld – jeden Abend öffnet sich ein neues Fenster im Dorf. Hier siehst du, wo.">
+<meta property="og:title" content="Adventsfenster Heidenfeld">
+<meta property="og:description" content="Jeden Abend öffnet sich ein neues Fenster im Dorf – hier siehst du, wo.">
+<meta property="og:image" content="https://ninob1610.github.io/BibHei-Adventsfenster/logo.png">
+<meta name="theme-color" content="#2b0a21">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-  /* ===== Farben der Bücherei hier eintragen ===== */
+  /* ===== Farben aus dem Bücherei-Logo ===== */
   :root {
-    --haupt:  #17324d;   /* Hauptfarbe: Hintergrund (Nachthimmel) */
-    --akzent: #b8322a;   /* Akzentfarbe: Zahlen, "Heute"-Plakette */
-    --licht:  #ffd27a;   /* warmes Fensterlicht */
-    --rahmen: #fbf6ec;   /* Fensterrahmen */
-    --ink:    #2a2118;   /* Schrift auf den Fenstern */
+    --nacht:   #2b0a21;   /* Hintergrund */
+    --lila:    #8b2162;   /* Zahlen */
+    --gold:    #f1af15;   /* Licht, Überschrift */
+    --gruen:   #3f9a74;   /* Anmelden, Girlande */
+    --creme:   #f7f0e1;   /* Fensterrahmen, Schrift auf dunkel */
+    --scheibe: #fdf8ec;   /* Fensterscheibe */
+    --ink:     #251a14;   /* Schrift auf den Fenstern */
   }
-  /* ============================================== */
+  /* ======================================== */
   * { box-sizing:border-box; min-width:0; }
-  body { margin:0; font:16px/1.5 Nunito,system-ui,sans-serif; color:var(--rahmen); min-height:100vh; overflow-x:clip;
-         background:var(--haupt); background-image:linear-gradient(180deg, rgba(0,0,0,.25), transparent 40%, rgba(255,255,255,.06)); }
-  /* Schnee */
-  body::before { content:""; position:fixed; inset:-100px 0 0; pointer-events:none; z-index:0; opacity:.7;
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font:16px/1.5 Nunito,system-ui,sans-serif; color:var(--creme); min-height:100vh; overflow-x:clip;
+         background:var(--nacht) radial-gradient(130% 55% at 50% 0%, #50143c 0%, var(--nacht) 70%) no-repeat; }
+  body::before { content:""; position:fixed; inset:-240px 0 0; pointer-events:none; z-index:0; opacity:.65;
     background-image:
       radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),
       radial-gradient(3px 3px at 90px 120px,#fff 50%,transparent 51%),
@@ -29,64 +38,170 @@
       radial-gradient(2.5px 2.5px at 60px 200px,#fff 50%,transparent 51%);
     background-size:260px 240px; animation:schnee 18s linear infinite; }
   @keyframes schnee { to { transform:translateY(240px); } }
-  @media (prefers-reduced-motion:reduce) { body::before { animation:none; } .tile.heute .scheibe { animation:none; } }
-  header, main, footer { position:relative; z-index:1; }
-  header { text-align:center; padding:clamp(1.5rem,5vw,3rem) 1rem 1rem; }
-  header svg { width:min(420px,90%); height:auto; display:block; margin:0 auto .6rem; }
-  h1 { margin:0; font-family:Fraunces,Georgia,serif; font-weight:800; font-size:clamp(2rem,7vw,3.2rem); line-height:1.05; color:var(--licht); text-wrap:balance; }
-  header p { margin:.6rem auto 0; max-width:34em; opacity:.9; }
-  main { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 1rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1.4rem 1rem; }
-  /* Jedes Türchen ist ein Fenster */
-  .tile { position:relative; background:var(--rahmen); color:var(--ink); border-radius:8px 8px 6px 6px; padding:7px; box-shadow:0 6px 18px rgba(0,0,0,.35); display:flex; }
+  header, .aktionen, main, footer { position:relative; z-index:1; }
+
+  header { text-align:center; padding:clamp(1.2rem,4vw,2.4rem) 1rem .2rem; }
+  .absender { display:inline-flex; align-items:center; gap:.7rem; font-weight:800; font-size:1.1rem; letter-spacing:.01em; }
+  .absender img { width:56px; height:56px; border-radius:50%; background:#fff; padding:5px; box-shadow:0 0 0 3px var(--gold), 0 4px 14px rgba(0,0,0,.35); }
+  .girlande { width:min(420px,88%); height:auto; display:block; margin:1.1rem auto .5rem; }
+  h1 { margin:0; font-family:Fraunces,Georgia,serif; font-weight:800; font-size:clamp(2.1rem,8vw,3.4rem); line-height:1.05; color:var(--gold); text-wrap:balance; }
+  header p { margin:.6rem auto 0; max-width:32em; opacity:.9; text-wrap:balance; }
+
+  .aktionen { display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; padding:1.2rem 1rem .4rem; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:48px; padding:.7rem 1.35rem; border-radius:999px; border:0;
+         font:800 1rem/1.2 Nunito,system-ui,sans-serif; cursor:pointer; text-decoration:none; text-align:center; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  .btn:focus-visible, .wahl button:focus-visible, .x:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .btn:disabled { opacity:.6; cursor:wait; }
+  .btn svg { width:20px; height:20px; flex:none; }
+  .btn-gruen { background:var(--gruen); color:#fff; }
+  .btn-gold  { background:var(--gold); color:var(--ink); }
+  .btn-hell  { background:var(--creme); color:var(--ink); }
+  [hidden] { display:none !important; }
+
+  main { max-width:960px; margin:0 auto; padding:1.6rem 1rem 1rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.5rem 1rem; }
+  /* Jedes Türchen ist ein Fenster mit Schnee auf dem Sims */
+  .tile { position:relative; display:flex; background:var(--creme); color:var(--ink); border-radius:8px 8px 6px 6px; padding:7px; box-shadow:0 6px 18px rgba(0,0,0,.4); }
   .tile::before { content:""; position:absolute; left:-4px; right:-4px; top:-9px; height:16px; background:#fff; border-radius:12px 14px 8px 10px; box-shadow:0 2px 3px rgba(0,0,0,.15); }
-  .scheibe { position:relative; border-radius:4px; padding:.7rem .75rem .8rem; min-height:128px; flex:1; display:flex; flex-direction:column;
-             background:linear-gradient(160deg,#fff8e6,#ffeec4); border:2px solid rgba(0,0,0,.08); }
-  .nr { font-family:Fraunces,Georgia,serif; font-weight:800; font-size:2.2rem; line-height:1; color:var(--akzent); }
+  .scheibe { position:relative; flex:1; display:flex; flex-direction:column; min-height:132px; padding:.7rem .75rem .8rem; border-radius:4px;
+             background:linear-gradient(160deg,var(--scheibe),#f9ecd0); border:2px solid rgba(0,0,0,.07); }
+  .nr { font-family:Fraunces,Georgia,serif; font-weight:800; font-size:2.2rem; line-height:1; color:var(--lila); }
   .wd { font-size:.82rem; opacity:.65; margin-top:.2rem; }
-  .addr { margin-top:auto; padding-top:.6rem; font-weight:700; font-size:1.05rem; line-height:1.25; }
-  .tile.frei .addr { font-weight:400; font-style:italic; opacity:.55; }
-  /* Heute: das Fenster leuchtet */
-  .tile.heute { transform:scale(1.06); z-index:2; box-shadow:0 0 0 3px var(--licht), 0 0 34px 8px color-mix(in srgb,var(--licht) 70%,transparent), 0 8px 22px rgba(0,0,0,.4); }
-  .tile.heute .scheibe { background:radial-gradient(circle at 50% 40%, #fffbe9, var(--licht)); animation:glimmen 3.5s ease-in-out infinite; }
+  .addr { margin-top:auto; padding-top:.6rem; font-weight:800; font-size:1.05rem; line-height:1.25; overflow-wrap:anywhere; hyphens:manual; }
+  .tile.frei .addr { font-weight:400; font-style:italic; opacity:.6; }
+  .tile.frei .anmelden { margin-top:.15rem; font-weight:800; font-size:.9rem; color:var(--gruen); text-decoration:none; }
+  .tile.frei .anmelden:hover { text-decoration:underline; }
+  /* Heute leuchtet das Fenster */
+  .tile.heute { transform:scale(1.06); z-index:2; box-shadow:0 0 0 3px var(--gold), 0 0 36px 10px color-mix(in srgb,var(--gold) 65%,transparent), 0 8px 22px rgba(0,0,0,.45); }
+  .tile.heute .scheibe { background:radial-gradient(circle at 50% 40%, #fffbe9, var(--gold)); animation:glimmen 3.5s ease-in-out infinite; }
+  .tile.heute .wd { opacity:.8; }
   @keyframes glimmen { 50% { filter:brightness(1.07); } }
-  .tile.heute .scheibe::after { content:"Heute"; position:absolute; top:.6rem; right:.6rem; font-size:.78rem; font-weight:700; background:var(--akzent); color:#fff; padding:.15rem .55rem; border-radius:99px; }
-  footer { text-align:center; padding:2rem 1rem; font-size:.85rem; opacity:.75; }
+  .tile.heute .scheibe::after { content:"Heute"; position:absolute; top:.6rem; right:.6rem; font-size:.78rem; font-weight:800; background:var(--lila); color:#fff; padding:.15rem .55rem; border-radius:99px; }
+
+  footer { text-align:center; padding:2rem 1rem 2.5rem; font-size:.85rem; opacity:.75; }
   #status.fehler { color:#ffb3ad; opacity:1; }
+
+  /* Teilen-Dialog */
+  dialog { width:min(440px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); border:0; border-radius:16px; padding:1rem; background:var(--creme); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  dialog::backdrop { background:rgba(20,4,15,.75); }
+  .dlg-kopf { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .dlg-kopf strong { font-family:Fraunces,Georgia,serif; font-size:1.35rem; color:var(--lila); }
+  .x { width:44px; height:44px; border:0; border-radius:50%; background:transparent; font-size:1.8rem; line-height:1; cursor:pointer; color:var(--ink); }
+  .wahl { display:flex; gap:.3rem; background:#eadfc8; border-radius:999px; padding:4px; margin:.6rem 0 .8rem; }
+  .wahl button { flex:1; min-height:42px; border:0; border-radius:999px; background:transparent; font:800 .95rem Nunito,system-ui,sans-serif; color:var(--ink); cursor:pointer; }
+  .wahl button[aria-selected="true"] { background:var(--lila); color:#fff; }
+  .vorschau { display:grid; place-items:center; aspect-ratio:9/16; max-height:52dvh; margin:0 auto; border-radius:10px; overflow:hidden; background:var(--nacht); }
+  .vorschau img { width:100%; height:100%; object-fit:contain; display:block; }
+  .hinweis { font-size:.85rem; text-align:center; margin:.6rem 0; min-height:1.2em; opacity:.8; }
+  .dlg-aktionen { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+  .dlg-aktionen .btn { box-shadow:none; padding:.6rem .8rem; }
+  .dlg-aktionen .btn-gold { grid-column:1/-1; }
+  .dlg-aktionen .btn-hell { background:#eadfc8; }
+
+  @media (max-width:600px) {
+    .absender { font-size:1rem; } .absender img { width:48px; height:48px; }
+    .aktionen .btn { flex:1 1 100%; max-width:360px; }
+    main { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem .8rem; padding:1.4rem .8rem 1rem; }
+    .scheibe { min-height:120px; padding:.6rem .6rem .7rem; }
+    .nr { font-size:1.95rem; }
+    .addr { font-size:.98rem; }
+    .tile.heute { transform:scale(1.04); }
+    .tile.heute .scheibe::after { top:.5rem; right:.5rem; }
+  }
+  @media (prefers-reduced-motion:reduce) { body::before { animation:none; } .tile.heute .scheibe { animation:none; } }
 </style>
 </head>
 <body>
 <header>
-  <!-- Girlande mit Lichtern -->
-  <svg viewBox="0 0 420 60" aria-hidden="true">
-    <path d="M5 10 Q105 55 210 18 Q315 55 415 10" fill="none" stroke="#2f6b3f" stroke-width="9" stroke-linecap="round"/>
-    <path d="M5 10 Q105 55 210 18 Q315 55 415 10" fill="none" stroke="#1f4d2c" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
-    <g fill="var(--licht)">
-      <circle cx="45" cy="25" r="4"/><circle cx="105" cy="33" r="4"/><circle cx="165" cy="27" r="4"/>
-      <circle cx="255" cy="27" r="4"/><circle cx="315" cy="33" r="4"/><circle cx="375" cy="25" r="4"/>
-    </g>
-    <g fill="var(--akzent)"><circle cx="75" cy="31" r="5"/><circle cx="135" cy="32" r="5"/><circle cx="285" cy="32" r="5"/><circle cx="345" cy="31" r="5"/></g>
-    <path d="M210 4 l4 9 10 1 -7.5 6.5 2.3 9.5 -8.8 -5 -8.8 5 2.3 -9.5 -7.5 -6.5 10 -1z" fill="var(--licht)"/>
+  <div class="absender"><img src="logo.png" alt="Logo der Bücherei Heidenfeld"><span>Bücherei Heidenfeld</span></div>
+  <svg class="girlande" viewBox="0 0 420 60" aria-hidden="true">
+    <path d="M5 10 Q105 55 210 18 Q315 55 415 10" fill="none" stroke="#2f7a5a" stroke-width="9" stroke-linecap="round"/>
+    <path d="M5 10 Q105 55 210 18 Q315 55 415 10" fill="none" stroke="#1d5640" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <g fill="var(--gold)"><circle cx="45" cy="25" r="4"/><circle cx="105" cy="33" r="4"/><circle cx="165" cy="27" r="4"/><circle cx="255" cy="27" r="4"/><circle cx="315" cy="33" r="4"/><circle cx="375" cy="25" r="4"/></g>
+    <g fill="var(--creme)"><circle cx="75" cy="31" r="4.5"/><circle cx="135" cy="32" r="4.5"/><circle cx="285" cy="32" r="4.5"/><circle cx="345" cy="31" r="4.5"/></g>
+    <path d="M210 4 l4 9 10 1 -7.5 6.5 2.3 9.5 -8.8 -5 -8.8 5 2.3 -9.5 -7.5 -6.5 10 -1z" fill="var(--gold)"/>
   </svg>
   <h1>Adventsfenster Heidenfeld</h1>
   <p>Jeden Abend öffnet sich ein neues Fenster im Dorf – hier siehst du, wo.</p>
 </header>
+
+<div class="aktionen">
+  <a class="btn btn-gruen" id="anmeldenBtn" target="_blank" rel="noopener" hidden></a>
+  <button class="btn btn-gold" id="teilenBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    Teilen
+  </button>
+</div>
+
 <main id="kalender"></main>
 <footer id="status">Lade Daten …</footer>
 
+<dialog id="teilen" aria-labelledby="dlgTitel">
+  <div class="dlg-kopf"><strong id="dlgTitel">Als Story teilen</strong><button class="x" id="schliessen" type="button" aria-label="Schließen">×</button></div>
+  <div class="wahl" role="tablist">
+    <button type="button" role="tab" data-art="heute" id="wahlHeute">Heutiges Fenster</button>
+    <button type="button" role="tab" data-art="kalender">Ganzer Kalender</button>
+  </div>
+  <div class="vorschau"><img id="vorschau" alt="Vorschau des Story-Bilds"></div>
+  <p class="hinweis" id="hinweis"></p>
+  <div class="dlg-aktionen">
+    <button class="btn btn-gold" id="bildTeilen" type="button">Bild teilen (Insta / WhatsApp)</button>
+    <a class="btn btn-hell" id="bildSpeichern" download="adventsfenster.png" href="#">Bild speichern</a>
+    <button class="btn btn-hell" id="linkTeilen" type="button">Link teilen</button>
+  </div>
+</dialog>
+
 <script>
+{
 // ===== Hier anpassen =====
 const CONFIG = {
-  // "Im Web veröffentlichen" → Tabellenblatt → CSV → Link hier einfügen
+  // "Im Web veröffentlichen" → nur das Blatt "Öffentlich" → CSV
   CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRTBc_TPQ8opabD_XgeyKj6OZXKVRlBTlOkJC_9RH1_26Q_rdmPtFJhE-Yq3UFdKcl5TFL-3uEgGTsH/pub?gid=66765263&single=true&output=csv",
+  ANMELDE_URL: "https://docs.google.com/forms/d/e/1FAIpQLSc5KVjl0XXLdzaUR8Vl0cBl5g52kW6BK600wFCJeEbiDD61wA/viewform",
+  SEITE_URL: "https://ninob1610.github.io/BibHei-Adventsfenster/",
   // Spaltenüberschriften genau wie im Sheet (Groß-/Kleinschreibung egal)
   SPALTE_TAG: "Kalender-Zahl",
   SPALTE_ADRESSE: "Adresse (nur in Heidenfeld)",
-  // optional, z. B. "Straße" – wird vor die Hausnummer gesetzt; leer lassen, wenn es die Spalte nicht gibt
-  SPALTE_STRASSE: "",
+  SPALTE_STRASSE: "",   // optional, falls Straße und Hausnummer getrennt sind
   JAHR: 2026,
   AKTUALISIEREN_MINUTEN: 5,
 };
 // =========================
+
+// Vorschau mit Beispieldaten: ohne CSV_URL oder mit ?demo hinter der Adresse
+const DEMO = !CONFIG.CSV_URL.startsWith("http") || new URLSearchParams(location.search).has("demo");
+const DEMO_CSV = `Kalender-Zahl,Adresse (nur in Heidenfeld)
+1,Hauptstraße 12
+2,Am Kirchberg 3
+3,Mainstraße 27
+4,Schulgasse 5
+5,Lindenweg 8
+6,Pfarrheim
+7,Gartenstraße 14
+8,Hauptstraße 41
+10,Am Sportplatz 2
+11,Rosenweg 6
+12,Mainstraße 9
+13,Bachgasse 1
+14,Hauptstraße 3
+16,Lindenweg 19
+17,Am Kirchberg 11
+18,Kirchgasse 2
+19,Gartenstraße 2
+20,Feldweg 4
+22,Rosenweg 13
+23,Mainstraße 33
+24,Kirche St. Laurentius`;
+
+const $ = id => document.getElementById(id);
+let fenster = {};
+
+function jetzt() { return DEMO ? new Date(CONFIG.JAHR, 11, 5, 17) : new Date(); }
+function heuteTag() {
+  const j = jetzt();
+  return (j.getFullYear() === CONFIG.JAHR && j.getMonth() === 11 && j.getDate() <= 24) ? j.getDate() : 0;
+}
+function vorbeiAlles() { const j = jetzt(); return j > new Date(CONFIG.JAHR, 11, 24, 23, 59); }
+function wochentag(d) { return new Date(CONFIG.JAHR, 11, d).toLocaleDateString("de-DE", { weekday: "long" }); }
 
 function parseCSV(text) {
   const rows = []; let row = [], field = "", q = false;
@@ -106,9 +221,9 @@ function parseCSV(text) {
 
 function tagAus(wert) {
   wert = (wert || "").trim();
-  const iso = wert.match(/^\d{4}-\d{2}-(\d{2})/);       // 2026-12-05
+  const iso = wert.match(/^\d{4}-\d{2}-(\d{2})/);
   if (iso) return parseInt(iso[1], 10);
-  const m = wert.match(/\d{1,2}/);                      // 5 / 5. / 05.12.2026
+  const m = wert.match(/\d{1,2}/);
   return m ? parseInt(m[0], 10) : NaN;
 }
 
@@ -117,36 +232,15 @@ function spalte(header, name) {
   return header.findIndex(h => h.trim().toLowerCase() === name.trim().toLowerCase());
 }
 
-// Beispieldaten, solange noch keine CSV_URL eingetragen ist
-const DEMO = !CONFIG.CSV_URL.startsWith("http");
-const DEMO_CSV = `Kalender-Zahl,Adresse (nur in Heidenfeld)
-1,Hauptstraße 12
-2,Am Kirchberg 3
-3,Mainstraße 27
-4,Schulgasse 5
-5,Lindenweg 8
-6,Pfarrheim
-7,Gartenstraße 14
-8,Hauptstraße 41
-9,
-10,Am Sportplatz 2
-11,Rosenweg 6
-12,Mainstraße 9
-13,Bachgasse 1
-14,Hauptstraße 3
-15,
-16,Lindenweg 19
-17,Am Kirchberg 11
-18,Schulgasse 17
-19,Gartenstraße 2
-20,Feldweg 4
-21,
-22,Rosenweg 13
-23,Mainstraße 33
-24,Kirche St. Laurentius`;
+// Saubere Umbrüche: Trennstelle vor "-straße", "-gasse" usw., Hausnummer bleibt bei der Straße
+function huebsch(s) {
+  return s.replace(/\s+/g, " ").trim()
+    .replace(/([a-zäöüß])(straße|strasse|gasse|weg|platz|ring|allee|berg|graben|steig|siedlung|hof)(?=$|[\s,.])/gi, "$1­$2")
+    .replace(/\s+(\d+\s?[a-zA-Z]?)$/, " $1");
+}
 
 async function laden() {
-  const status = document.getElementById("status");
+  const status = $("status");
   try {
     let text;
     if (DEMO) text = DEMO_CSV;
@@ -163,50 +257,269 @@ async function laden() {
     const iStr = spalte(header, CONFIG.SPALTE_STRASSE);
     if (iTag < 0 || iAdr < 0) throw new Error("Spalte nicht gefunden – Überschriften im CONFIG prüfen");
 
-    const fenster = {};
+    const neu = {};
     for (const r of rows) {
       const tag = tagAus(r[iTag]);
       const adr = [iStr >= 0 ? r[iStr] : "", r[iAdr]].map(s => (s || "").trim()).filter(Boolean).join(" ");
-      if (tag >= 1 && tag <= 24 && adr) (fenster[tag] ||= []).push(adr);
+      if (tag >= 1 && tag <= 24 && adr) (neu[tag] ||= []).push(huebsch(adr));
     }
-    zeichnen(fenster);
+    fenster = neu;
+    zeichnen();
     status.className = "";
-    if (DEMO) { status.textContent = "Vorschau mit Beispieldaten (simuliert: 5. Dezember) – trag oben im Code deine CSV_URL ein."; return; }
-    status.textContent = "Stand: " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+    status.textContent = DEMO
+      ? "Bücherei Heidenfeld · Vorschau mit Beispieldaten (simuliert: 5. Dezember)"
+      : "Bücherei Heidenfeld · Stand: " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
   } catch (e) {
     status.className = "fehler";
     status.textContent = "Konnte Daten nicht laden (" + e.message + "). Neuer Versuch in " + CONFIG.AKTUALISIEREN_MINUTEN + " Min.";
   }
 }
 
-function zeichnen(fenster) {
-  const main = document.getElementById("kalender");
-  const jetzt = DEMO ? new Date(CONFIG.JAHR, 11, 5) : new Date();
-  const imDezember = jetzt.getFullYear() === CONFIG.JAHR && jetzt.getMonth() === 11;
+function zeichnen() {
+  const main = $("kalender");
+  const heute = heuteTag();
+  let freie = 0;
   main.innerHTML = "";
   for (let d = 1; d <= 24; d++) {
-    const datum = new Date(CONFIG.JAHR, 11, d);
     const tile = document.createElement("div");
     tile.className = "tile";
-    if (imDezember && d === jetzt.getDate()) tile.classList.add("heute");
-
-    const nr = document.createElement("div"); nr.className = "nr"; nr.textContent = d;
-    const wd = document.createElement("div"); wd.className = "wd";
-    wd.textContent = datum.toLocaleDateString("de-DE", { weekday: "long" });
-    const addr = document.createElement("div"); addr.className = "addr";
-    if (fenster[d]) addr.textContent = fenster[d].join(" · ");
-    else { addr.textContent = "noch frei"; tile.classList.add("frei"); }
-
+    if (d === heute) tile.classList.add("heute");
     const scheibe = document.createElement("div"); scheibe.className = "scheibe";
+    const nr = document.createElement("div"); nr.className = "nr"; nr.textContent = d;
+    const wd = document.createElement("div"); wd.className = "wd"; wd.textContent = wochentag(d);
+    const addr = document.createElement("div"); addr.className = "addr";
     scheibe.append(nr, wd, addr);
+    if (fenster[d]) addr.textContent = fenster[d].join(" · ");
+    else {
+      freie++;
+      tile.classList.add("frei");
+      addr.textContent = "noch frei";
+      if (!vorbeiAlles()) {
+        const a = document.createElement("a");
+        a.className = "anmelden"; a.href = CONFIG.ANMELDE_URL; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Jetzt anmelden →";
+        scheibe.append(a);
+      }
+    }
     tile.append(scheibe);
     main.append(tile);
   }
+  const btn = $("anmeldenBtn");
+  btn.href = CONFIG.ANMELDE_URL;
+  btn.hidden = freie === 0 || vorbeiAlles();
+  btn.textContent = `Noch ${freie} Fenster frei – jetzt anmelden`;
 }
+
+// ---------- Story-Bilder (1080 × 1920) ----------
+const W = 1080, H = 1920;
+let logoBild = null;
+const logoLaden = new Promise(res => {
+  const img = new Image();
+  img.onload = () => { logoBild = img; res(); };
+  img.onerror = () => res();
+  img.src = "logo.png";
+});
+async function bereit() {
+  try { await Promise.all([document.fonts.load("800 80px Fraunces"), document.fonts.load("800 30px Nunito"), document.fonts.load("400 30px Nunito"), document.fonts.load("italic 400 30px Nunito")]); } catch (e) {}
+  await logoLaden;
+}
+
+function rr(x, px, py, w, h, r) { x.beginPath(); x.roundRect ? x.roundRect(px, py, w, h, r) : x.rect(px, py, w, h); }
+
+function umbrechen(x, text, maxW) {
+  const breit = s => x.measureText(s.replace(/­/g, "")).width;
+  const zeilen = []; let z = "";
+  for (let w of text.split(" ")) {
+    if (breit(z ? z + " " + w : w) <= maxW) { z = z ? z + " " + w : w; continue; }
+    if (z) { zeilen.push(z); z = ""; }
+    while (breit(w) > maxW) {
+      const teile = w.split("­");
+      let n = 0;
+      while (n < teile.length - 1 && breit(teile.slice(0, n + 1).join("") + "-") <= maxW) n++;
+      if (n === 0) {
+        let k = w.length - 1;
+        while (k > 1 && breit(w.slice(0, k)) > maxW) k--;
+        zeilen.push(w.slice(0, k)); w = w.slice(k);
+      } else { zeilen.push(teile.slice(0, n).join("") + "-"); w = teile.slice(n).join("­"); }
+    }
+    z = w;
+  }
+  if (z) zeilen.push(z);
+  return zeilen.map(s => s.replace(/­/g, ""));
+}
+
+function farbe(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+function hintergrund(x) {
+  const g = x.createRadialGradient(W / 2, 0, 50, W / 2, 300, 1500);
+  g.addColorStop(0, "#5a1744"); g.addColorStop(1, farbe("--nacht"));
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  let s = 7;
+  const zufall = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 170; i++) {
+    const sx = zufall() * W, sy = zufall() * H, sr = 1.5 + zufall() * 3, sa = .35 + zufall() * .55;
+    if ((sy < 450 && sx > 150 && sx < 930) || sy > 1730) continue;   // nicht über die Schrift
+    x.globalAlpha = sa; x.fillStyle = "#fff";
+    x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2); x.fill();
+  }
+  x.globalAlpha = 1;
+}
+
+function kopf(x, titelY) {
+  x.font = "800 42px Nunito, sans-serif";
+  const name = "Bücherei Heidenfeld";
+  const tw = x.measureText(name).width, r = 54, gesamt = r * 2 + 24 + tw;
+  const lx = (W - gesamt) / 2, ly = 130;
+  x.fillStyle = farbe("--gold"); x.beginPath(); x.arc(lx + r, ly, r + 6, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#fff"; x.beginPath(); x.arc(lx + r, ly, r, 0, Math.PI * 2); x.fill();
+  if (logoBild) x.drawImage(logoBild, lx + 10, ly - r + 10, r * 2 - 20, r * 2 - 20);
+  x.fillStyle = farbe("--creme"); x.textBaseline = "middle"; x.textAlign = "left";
+  x.fillText(name, lx + r * 2 + 24, ly + 2);
+  x.textBaseline = "alphabetic"; x.textAlign = "center";
+  x.fillStyle = farbe("--gold"); x.font = "800 112px Fraunces, Georgia, serif";
+  x.fillText("Adventsfenster", W / 2, titelY);
+}
+
+function fuss(x, zeile1) {
+  x.textAlign = "center";
+  x.fillStyle = farbe("--creme"); x.globalAlpha = .85; x.font = "400 34px Nunito, sans-serif";
+  x.fillText(zeile1, W / 2, H - 120);
+  x.globalAlpha = 1; x.fillStyle = farbe("--gold"); x.font = "800 36px Nunito, sans-serif";
+  x.fillText(CONFIG.SEITE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, H - 70);
+}
+
+function fensterMalen(x, px, py, w, h, leuchtet) {
+  if (leuchtet) { x.save(); x.shadowColor = farbe("--gold"); x.shadowBlur = 60; }
+  x.fillStyle = farbe("--creme"); rr(x, px, py, w, h, 14); x.fill();
+  if (leuchtet) x.restore();
+  const i = Math.round(w * .035) + 6;
+  if (leuchtet) {
+    const g = x.createRadialGradient(px + w / 2, py + h * .4, 10, px + w / 2, py + h * .4, Math.max(w, h) * .7);
+    g.addColorStop(0, "#fffbe9"); g.addColorStop(1, farbe("--gold")); x.fillStyle = g;
+  } else x.fillStyle = farbe("--scheibe");
+  rr(x, px + i, py + i, w - 2 * i, h - 2 * i, 8); x.fill();
+  x.fillStyle = "#fff"; rr(x, px - 6, py - 12, w + 12, 22, 12); x.fill();
+}
+
+function storyKalender() {
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  hintergrund(x); kopf(x, 330);
+  x.fillStyle = farbe("--creme"); x.font = "400 40px Nunito, sans-serif"; x.textAlign = "center";
+  x.fillText("Heidenfeld · 1. bis 24. Dezember " + CONFIG.JAHR, W / 2, 395);
+  const heute = heuteTag();
+  const sp = 4, gx = 22, gy = 26, x0 = 54, y0 = 470;
+  const tw = (W - 2 * x0 - (sp - 1) * gx) / sp, th = 188;
+  for (let d = 1; d <= 24; d++) {
+    const px = x0 + ((d - 1) % sp) * (tw + gx), py = y0 + Math.floor((d - 1) / sp) * (th + gy);
+    fensterMalen(x, px, py, tw, th, d === heute);
+    x.textAlign = "left"; x.fillStyle = farbe("--lila"); x.font = "800 52px Fraunces, Georgia, serif";
+    x.fillText(String(d), px + 22, py + 68);
+    x.fillStyle = farbe("--ink"); x.globalAlpha = .65; x.font = "400 22px Nunito, sans-serif";
+    x.fillText(wochentag(d), px + 22, py + 98); x.globalAlpha = 1;
+    if (fenster[d]) {
+      x.font = "800 25px Nunito, sans-serif";
+      let z = umbrechen(x, fenster[d].join(" · "), tw - 42);
+      if (z.length > 2) { z = z.slice(0, 2); z[1] = z[1].replace(/.{0,2}$/, "…"); }
+      z.forEach((s, i) => x.fillText(s, px + 22, py + 134 + i * 29));
+    } else {
+      x.globalAlpha = .55; x.font = "italic 400 25px Nunito, sans-serif";
+      x.fillText("noch frei", px + 22, py + 148); x.globalAlpha = 1;
+    }
+  }
+  fuss(x, "Alle Adressen & Anmeldung:");
+  return c;
+}
+
+function storyHeute() {
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  const d = heuteTag();
+  hintergrund(x); kopf(x, 340);
+  x.textAlign = "center"; x.fillStyle = farbe("--creme"); x.font = "400 46px Nunito, sans-serif";
+  x.fillText(`Heute, ${wochentag(d)}, ${d}. Dezember`, W / 2, 420);
+  const px = 140, py = 510, w = W - 280, h = 1060;
+  fensterMalen(x, px, py, w, h, true);
+  x.fillStyle = farbe("--lila"); x.font = "800 44px Nunito, sans-serif";
+  x.fillText(`Fenster ${d} von 24`, W / 2, py + 130);
+  x.font = "800 420px Fraunces, Georgia, serif";
+  x.fillText(String(d), W / 2, py + 560);
+  x.fillStyle = farbe("--ink");
+  if (fenster[d]) {
+    x.font = "800 74px Nunito, sans-serif";
+    let z = umbrechen(x, fenster[d].join(" · "), w - 140);
+    if (z.length > 4) { x.font = "800 56px Nunito, sans-serif"; z = umbrechen(x, fenster[d].join(" · "), w - 140).slice(0, 5); }
+    const lh = parseInt(x.font.match(/(\d+)px/)[1], 10) * 1.18;
+    const start = py + 820 - (z.length - 1) * lh / 2;
+    z.forEach((s, i) => x.fillText(s, W / 2, start + i * lh));
+  } else {
+    x.globalAlpha = .65; x.font = "italic 400 64px Nunito, sans-serif";
+    x.fillText("noch frei", W / 2, py + 820); x.globalAlpha = 1;
+  }
+  fuss(x, "Alle Fenster im Advent:");
+  return c;
+}
+
+// ---------- Teilen-Dialog ----------
+const dlg = $("teilen");
+let art = "kalender", datei = null, blobUrl = null;
+
+async function vorschauBauen() {
+  document.querySelectorAll(".wahl button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.art === art)));
+  $("bildTeilen").disabled = true;
+  $("hinweis").textContent = "Bild wird erstellt …";
+  await bereit();
+  try {
+    const canvas = art === "heute" ? storyHeute() : storyKalender();
+    const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = URL.createObjectURL(blob);
+    const name = art === "heute" ? `adventsfenster-${heuteTag()}-dezember.png` : "adventsfenster-heidenfeld.png";
+    datei = new File([blob], name, { type: "image/png" });
+    $("vorschau").src = blobUrl;
+    $("bildSpeichern").href = blobUrl;
+    $("bildSpeichern").download = name;
+    $("bildTeilen").disabled = false;
+    $("hinweis").textContent = "Im Hochformat für Instagram- und WhatsApp-Status.";
+  } catch (e) {
+    $("hinweis").textContent = "Bild konnte nicht erstellt werden (" + e.message + ").";
+  }
+}
+
+$("teilenBtn").addEventListener("click", () => {
+  $("wahlHeute").hidden = !heuteTag();
+  art = heuteTag() ? "heute" : "kalender";
+  dlg.showModal();
+  vorschauBauen();
+});
+$("schliessen").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+document.querySelectorAll(".wahl button").forEach(b => b.addEventListener("click", () => { art = b.dataset.art; vorschauBauen(); }));
+
+$("bildTeilen").addEventListener("click", async () => {
+  if (datei && navigator.canShare && navigator.canShare({ files: [datei] })) {
+    try { await navigator.share({ files: [datei], title: "Adventsfenster Heidenfeld" }); }
+    catch (e) { if (e.name !== "AbortError") $("hinweis").textContent = "Teilen hat nicht geklappt – speichere das Bild und teile es aus der Galerie."; }
+  } else {
+    $("bildSpeichern").click();
+    $("hinweis").textContent = "Direktes Teilen geht hier nicht – das Bild wurde gespeichert.";
+  }
+});
+
+$("linkTeilen").addEventListener("click", async () => {
+  const daten = { title: "Adventsfenster Heidenfeld", text: "Wo ist heute das Adventsfenster? Alle Adressen hier:", url: CONFIG.SEITE_URL };
+  if (navigator.share) {
+    try { await navigator.share(daten); } catch (e) {}
+  } else {
+    try { await navigator.clipboard.writeText(CONFIG.SEITE_URL); $("hinweis").textContent = "Link kopiert!"; }
+    catch (e) { $("hinweis").textContent = CONFIG.SEITE_URL; }
+  }
+});
 
 laden();
 setInterval(laden, CONFIG.AKTUALISIEREN_MINUTEN * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) laden(); });
+}
 </script>
 </body>
 </html>
