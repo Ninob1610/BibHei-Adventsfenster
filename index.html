@@ -70,6 +70,13 @@
   .tile.frei .addr { font-weight:400; font-style:italic; opacity:.6; }
   .tile.frei .anmelden { margin-top:.15rem; font-weight:800; font-size:.9rem; color:var(--gruen); text-decoration:none; }
   .tile.frei .anmelden:hover { text-decoration:underline; }
+  .schoppen { align-self:flex-start; margin-top:.35rem; font-size:.74rem; font-weight:800; line-height:1.3; color:#fff; background:var(--gruen); padding:.15rem .5rem; border-radius:8px; }
+  .extra { display:flex; gap:.35rem; align-items:flex-start; margin-top:.45rem; font-size:.86rem; font-weight:800; line-height:1.25; color:var(--lila); overflow-wrap:anywhere; }
+  .extra svg { width:16px; height:16px; flex:none; margin-top:1px; }
+  .infobox { max-width:960px; margin:.8rem auto 0; padding:0 1rem; position:relative; z-index:1; }
+  .infobox div { display:flex; gap:.9rem; align-items:center; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:.85rem 1.1rem; }
+  .infobox svg { width:40px; height:40px; flex:none; }
+  .infobox p { margin:0; } .infobox strong { color:var(--gold); }
   /* Heute leuchtet das Fenster */
   .tile.heute { transform:scale(1.06); z-index:2; box-shadow:0 0 0 3px var(--gold), 0 0 36px 10px color-mix(in srgb,var(--gold) 65%,transparent), 0 8px 22px rgba(0,0,0,.45); }
   .tile.heute .scheibe { background:radial-gradient(circle at 50% 40%, #fffbe9, var(--gold)); animation:glimmen 3.5s ease-in-out infinite; }
@@ -132,6 +139,13 @@
   </button>
 </div>
 
+<section class="infobox" id="infobox">
+  <div>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--gruen)"/><path d="M12 13h13v9a6.5 6.5 0 0 1-13 0z" fill="var(--creme)"/><path d="M25 15h2.5a3.5 3.5 0 0 1 0 7H25" fill="none" stroke="var(--creme)" stroke-width="2.2"/><path d="M15.5 7.5c-1.2 1.4 1.2 2.1 0 3.5M20 7.5c-1.2 1.4 1.2 2.1 0 3.5" fill="none" stroke="var(--creme)" stroke-width="1.6" stroke-linecap="round"/><rect x="11" y="29" width="16" height="2.4" rx="1.2" fill="var(--creme)"/></svg>
+    <p id="infotext"></p>
+  </div>
+</section>
+
 <main id="kalender"></main>
 <footer id="status">Lade Daten …</footer>
 
@@ -162,6 +176,13 @@ const CONFIG = {
   SPALTE_TAG: "Kalender-Zahl",
   SPALTE_ADRESSE: "Adresse (nur in Heidenfeld)",
   SPALTE_STRASSE: "",   // optional, falls Straße und Hausnummer getrennt sind
+  SPALTE_VERANSTALTUNG: "Veranstaltung",   // dritte Spalte: Glühwein, Programm o. ä. (leer/„Nein“ = nichts)
+  // Brunnenschoppen-Runde (Wochentag: 0 = So, 3 = Mi)
+  SCHOPPEN_WOCHENTAG: 3,
+  SCHOPPEN_KURZ: "Brunnenschoppen ab 19 Uhr",
+  SCHOPPEN_TITEL: "Brunnenschoppen",
+  SCHOPPEN_TEXT: "Jeden Mittwoch gibt es eine gesellige Runde zu den neuen Adventsfenstern: Treffpunkt um 19 Uhr am Brunnen, um 19:10 Uhr laufen wir los. Zieht euch warm an!",
+  SCHOPPEN_STORY: ["Heute: Brunnenschoppen-Runde", "Treffpunkt 19 Uhr am Brunnen · Abmarsch 19:10 Uhr"],
   JAHR: 2026,
   AKTUALISIEREN_MINUTEN: 5,
 };
@@ -169,33 +190,34 @@ const CONFIG = {
 
 // Vorschau mit Beispieldaten: ohne CSV_URL oder mit ?demo hinter der Adresse
 const DEMO = !CONFIG.CSV_URL.startsWith("http") || new URLSearchParams(location.search).has("demo");
-const DEMO_CSV = `Kalender-Zahl,Adresse (nur in Heidenfeld)
-1,Hauptstraße 12
-2,Am Kirchberg 3
-3,Mainstraße 27
-4,Schulgasse 5
-5,Lindenweg 8
-6,Pfarrheim
-7,Gartenstraße 14
-8,Hauptstraße 41
-10,Am Sportplatz 2
-11,Rosenweg 6
-12,Mainstraße 9
-13,Bachgasse 1
-14,Hauptstraße 3
-16,Lindenweg 19
-17,Am Kirchberg 11
-18,Kirchgasse 2
-19,Gartenstraße 2
-20,Feldweg 4
-22,Rosenweg 13
-23,Mainstraße 33
-24,Kirche St. Laurentius`;
+const DEMO_TAG = parseInt(new URLSearchParams(location.search).get("demo"), 10) || 5;   // ?demo=2 simuliert den 2. Dezember
+const DEMO_CSV = `Kalender-Zahl,Adresse (nur in Heidenfeld),Veranstaltung
+1,Hauptstraße 12,
+2,Am Kirchberg 3,Glühwein
+3,Mainstraße 27,Nein
+4,Schulgasse 5,
+5,Lindenweg 8,Kinderpunsch & Plätzchen
+6,Pfarrheim,Ja
+7,Gartenstraße 14,
+8,Hauptstraße 41,
+10,Am Sportplatz 2,
+11,Rosenweg 6,Glühwein
+12,Mainstraße 9,
+13,Bachgasse 1,
+14,Hauptstraße 3,
+16,Lindenweg 19,"Glühwein, Lieder am Feuer"
+17,Am Kirchberg 11,
+18,Kirchgasse 2,
+19,Gartenstraße 2,
+20,Feldweg 4,Ja
+22,Rosenweg 13,
+23,Mainstraße 33,
+24,Kirche St. Laurentius,`;
 
 const $ = id => document.getElementById(id);
-let fenster = {};
+let fenster = {}, extras = {};
 
-function jetzt() { return DEMO ? new Date(CONFIG.JAHR, 11, 5, 17) : new Date(); }
+function jetzt() { return DEMO ? new Date(CONFIG.JAHR, 11, DEMO_TAG, 17) : new Date(); }
 function heuteTag() {
   const j = jetzt();
   return (j.getFullYear() === CONFIG.JAHR && j.getMonth() === 11 && j.getDate() <= 24) ? j.getDate() : 0;
@@ -227,6 +249,14 @@ function tagAus(wert) {
   return m ? parseInt(m[0], 10) : NaN;
 }
 
+function extraText(v) {
+  v = (v || "").trim();
+  if (!v || /^(nein|no|-|–|keine?|nichts)$/i.test(v)) return "";
+  if (/^(ja|yes|x|✓|✔)$/i.test(v)) return "Mit Glühwein & Co.";
+  return v;
+}
+function istSchoppenTag(d) { return new Date(CONFIG.JAHR, 11, d).getDay() === CONFIG.SCHOPPEN_WOCHENTAG; }
+
 function spalte(header, name) {
   if (!name) return -1;
   return header.findIndex(h => h.trim().toLowerCase() === name.trim().toLowerCase());
@@ -255,19 +285,25 @@ async function laden() {
     const iTag = spalte(header, CONFIG.SPALTE_TAG);
     const iAdr = spalte(header, CONFIG.SPALTE_ADRESSE);
     const iStr = spalte(header, CONFIG.SPALTE_STRASSE);
+    let iExt = spalte(header, CONFIG.SPALTE_VERANSTALTUNG);
+    if (iExt < 0) iExt = header.findIndex(h => /veranstalt|glühwein|gluehwein|programm|ausschank/i.test(h));
     if (iTag < 0 || iAdr < 0) throw new Error("Spalte nicht gefunden – Überschriften im CONFIG prüfen");
 
-    const neu = {};
+    const neu = {}, neuExtras = {};
     for (const r of rows) {
       const tag = tagAus(r[iTag]);
       const adr = [iStr >= 0 ? r[iStr] : "", r[iAdr]].map(s => (s || "").trim()).filter(Boolean).join(" ");
-      if (tag >= 1 && tag <= 24 && adr) (neu[tag] ||= []).push(huebsch(adr));
+      if (tag >= 1 && tag <= 24 && adr) {
+        (neu[tag] ||= []).push(huebsch(adr));
+        const ex = iExt >= 0 ? extraText(r[iExt]) : "";
+        if (ex && !(neuExtras[tag] ||= []).includes(ex)) neuExtras[tag].push(ex);
+      }
     }
-    fenster = neu;
+    fenster = neu; extras = neuExtras;
     zeichnen();
     status.className = "";
     status.textContent = DEMO
-      ? "Bücherei Heidenfeld · Vorschau mit Beispieldaten (simuliert: 5. Dezember)"
+      ? "Bücherei Heidenfeld · Vorschau mit Beispieldaten (simuliert: " + DEMO_TAG + ". Dezember)"
       : "Bücherei Heidenfeld · Stand: " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
   } catch (e) {
     status.className = "fehler";
@@ -288,8 +324,21 @@ function zeichnen() {
     const nr = document.createElement("div"); nr.className = "nr"; nr.textContent = d;
     const wd = document.createElement("div"); wd.className = "wd"; wd.textContent = wochentag(d);
     const addr = document.createElement("div"); addr.className = "addr";
-    scheibe.append(nr, wd, addr);
-    if (fenster[d]) addr.textContent = fenster[d].join(" · ");
+    scheibe.append(nr, wd);
+    if (istSchoppenTag(d)) {
+      const sch = document.createElement("div"); sch.className = "schoppen"; sch.textContent = CONFIG.SCHOPPEN_KURZ;
+      scheibe.append(sch);
+    }
+    scheibe.append(addr);
+    if (fenster[d]) {
+      addr.textContent = fenster[d].join(" · ");
+      if (extras[d]) {
+        const ex = document.createElement("div"); ex.className = "extra";
+        ex.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
+        const t = document.createElement("span"); t.textContent = extras[d].join(" · ");
+        ex.append(t); scheibe.append(ex);
+      }
+    }
     else {
       freie++;
       tile.classList.add("frei");
@@ -304,6 +353,9 @@ function zeichnen() {
     tile.append(scheibe);
     main.append(tile);
   }
+  const titel = document.createElement("strong"); titel.textContent = CONFIG.SCHOPPEN_TITEL;
+  $("infotext").replaceChildren(titel, document.createElement("br"), CONFIG.SCHOPPEN_TEXT);
+  $("infobox").hidden = vorbeiAlles();
   const btn = $("anmeldenBtn");
   btn.href = CONFIG.ANMELDE_URL;
   btn.hidden = freie === 0 || vorbeiAlles();
@@ -401,14 +453,28 @@ function fensterMalen(x, px, py, w, h, leuchtet) {
   x.fillStyle = "#fff"; rr(x, px - 6, py - 12, w + 12, 22, 12); x.fill();
 }
 
+function stern(x, cx, cy, r, f) {
+  x.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * .45 : r;
+    x.lineTo(cx + Math.cos(a) * rr2, cy + Math.sin(a) * rr2);
+  }
+  x.closePath(); x.fillStyle = f; x.fill();
+}
+
 function storyKalender() {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
   hintergrund(x); kopf(x, 330);
   x.fillStyle = farbe("--creme"); x.font = "400 40px Nunito, sans-serif"; x.textAlign = "center";
-  x.fillText("Heidenfeld · 1. bis 24. Dezember " + CONFIG.JAHR, W / 2, 395);
+  x.fillText("Heidenfeld · 1. bis 24. Dezember " + CONFIG.JAHR, W / 2, 392);
+  x.font = "800 29px Nunito, sans-serif";
+  const leg = "mit Glühwein & Co.   ·   Mittwochs " + CONFIG.SCHOPPEN_KURZ;
+  const lw = x.measureText(leg).width + 44, lx0 = (W - lw) / 2;
+  stern(x, lx0 + 16, 437, 17, farbe("--gold"));
+  x.fillStyle = farbe("--creme"); x.textAlign = "left"; x.fillText(leg, lx0 + 44, 447); x.textAlign = "center";
   const heute = heuteTag();
-  const sp = 4, gx = 22, gy = 26, x0 = 54, y0 = 470;
+  const sp = 4, gx = 22, gy = 24, x0 = 54, y0 = 494;
   const tw = (W - 2 * x0 - (sp - 1) * gx) / sp, th = 188;
   for (let d = 1; d <= 24; d++) {
     const px = x0 + ((d - 1) % sp) * (tw + gx), py = y0 + Math.floor((d - 1) / sp) * (th + gy);
@@ -417,6 +483,8 @@ function storyKalender() {
     x.fillText(String(d), px + 22, py + 68);
     x.fillStyle = farbe("--ink"); x.globalAlpha = .65; x.font = "400 22px Nunito, sans-serif";
     x.fillText(wochentag(d), px + 22, py + 98); x.globalAlpha = 1;
+    if (extras[d]) stern(x, px + tw - 34, py + 46, 20, d === heute ? farbe("--lila") : farbe("--gold"));
+    x.fillStyle = farbe("--ink");
     if (fenster[d]) {
       x.font = "800 25px Nunito, sans-serif";
       let z = umbrechen(x, fenster[d].join(" · "), tw - 42);
@@ -452,9 +520,20 @@ function storyHeute() {
     const lh = parseInt(x.font.match(/(\d+)px/)[1], 10) * 1.18;
     const start = py + 820 - (z.length - 1) * lh / 2;
     z.forEach((s, i) => x.fillText(s, W / 2, start + i * lh));
+    if (extras[d]) {
+      x.fillStyle = farbe("--lila"); x.font = "800 46px Nunito, sans-serif";
+      const ez = umbrechen(x, "★ " + extras[d].join(" · "), w - 160).slice(0, 2);
+      ez.forEach((s, i) => x.fillText(s, W / 2, start + (z.length - 1) * lh + 90 + i * 56));
+    }
   } else {
     x.globalAlpha = .65; x.font = "italic 400 64px Nunito, sans-serif";
     x.fillText("noch frei", W / 2, py + 820); x.globalAlpha = 1;
+  }
+  if (istSchoppenTag(d)) {
+    x.fillStyle = farbe("--gold"); x.font = "800 42px Nunito, sans-serif";
+    x.fillText(CONFIG.SCHOPPEN_STORY[0], W / 2, py + h + 82);
+    x.fillStyle = farbe("--creme"); x.font = "400 34px Nunito, sans-serif";
+    x.fillText(CONFIG.SCHOPPEN_STORY[1], W / 2, py + h + 132);
   }
   fuss(x, "Alle Fenster im Advent:");
   return c;
