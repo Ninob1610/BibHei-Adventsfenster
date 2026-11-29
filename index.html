@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventsfenster Heidenfeld</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Farben der Bücherei hier eintragen ===== */
+  :root {
+    --haupt:  #17324d;   /* Hauptfarbe: Hintergrund (Nachthimmel) */
+    --akzent: #b8322a;   /* Akzentfarbe: Zahlen, "Heute"-Plakette */
+    --licht:  #ffd27a;   /* warmes Fensterlicht */
+    --rahmen: #fbf6ec;   /* Fensterrahmen */
+    --ink:    #2a2118;   /* Schrift auf den Fenstern */
+  }
+  /* ============================================== */
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; font:16px/1.5 Nunito,system-ui,sans-serif; color:var(--rahmen); min-height:100vh; overflow-x:clip;
+         background:var(--haupt); background-image:linear-gradient(180deg, rgba(0,0,0,.25), transparent 40%, rgba(255,255,255,.06)); }
+  /* Schnee */
+  body::before { content:""; position:fixed; inset:-100px 0 0; pointer-events:none; z-index:0; opacity:.7;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),
+      radial-gradient(3px 3px at 90px 120px,#fff 50%,transparent 51%),
+      radial-gradient(2px 2px at 160px 60px,#fff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 230px 170px,#fff 50%,transparent 51%),
+      radial-gradient(2.5px 2.5px at 60px 200px,#fff 50%,transparent 51%);
+    background-size:260px 240px; animation:schnee 18s linear infinite; }
+  @keyframes schnee { to { transform:translateY(240px); } }
+  @media (prefers-reduced-motion:reduce) { body::before { animation:none; } .tile.heute .scheibe { animation:none; } }
+  header, main, footer { position:relative; z-index:1; }
+  header { text-align:center; padding:clamp(1.5rem,5vw,3rem) 1rem 1rem; }
+  header svg { width:min(420px,90%); height:auto; display:block; margin:0 auto .6rem; }
+  h1 { margin:0; font-family:Fraunces,Georgia,serif; font-weight:800; font-size:clamp(2rem,7vw,3.2rem); line-height:1.05; color:var(--licht); text-wrap:balance; }
+  header p { margin:.6rem auto 0; max-width:34em; opacity:.9; }
+  main { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 1rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1.4rem 1rem; }
+  /* Jedes Türchen ist ein Fenster */
+  .tile { position:relative; background:var(--rahmen); color:var(--ink); border-radius:8px 8px 6px 6px; padding:7px; box-shadow:0 6px 18px rgba(0,0,0,.35); display:flex; }
+  .tile::before { content:""; position:absolute; left:-4px; right:-4px; top:-9px; height:16px; background:#fff; border-radius:12px 14px 8px 10px; box-shadow:0 2px 3px rgba(0,0,0,.15); }
+  .scheibe { position:relative; border-radius:4px; padding:.7rem .75rem .8rem; min-height:128px; flex:1; display:flex; flex-direction:column;
+             background:linear-gradient(160deg,#fff8e6,#ffeec4); border:2px solid rgba(0,0,0,.08); }
+  .nr { font-family:Fraunces,Georgia,serif; font-weight:800; font-size:2.2rem; line-height:1; color:var(--akzent); }
+  .wd { font-size:.82rem; opacity:.65; margin-top:.2rem; }
+  .addr { margin-top:auto; padding-top:.6rem; font-weight:700; font-size:1.05rem; line-height:1.25; }
+  .tile.frei .addr { font-weight:400; font-style:italic; opacity:.55; }
+  /* Heute: das Fenster leuchtet */
+  .tile.heute { transform:scale(1.06); z-index:2; box-shadow:0 0 0 3px var(--licht), 0 0 34px 8px color-mix(in srgb,var(--licht) 70%,transparent), 0 8px 22px rgba(0,0,0,.4); }
+  .tile.heute .scheibe { background:radial-gradient(circle at 50% 40%, #fffbe9, var(--licht)); animation:glimmen 3.5s ease-in-out infinite; }
+  @keyframes glimmen { 50% { filter:brightness(1.07); } }
+  .tile.heute .scheibe::after { content:"Heute"; position:absolute; top:.6rem; right:.6rem; font-size:.78rem; font-weight:700; background:var(--akzent); color:#fff; padding:.15rem .55rem; border-radius:99px; }
+  footer { text-align:center; padding:2rem 1rem; font-size:.85rem; opacity:.75; }
+  #status.fehler { color:#ffb3ad; opacity:1; }
+</style>
+</head>
+<body>
+<header>
+  <!-- Girlande mit Lichtern -->
+  <svg viewBox="0 0 420 60" aria-hidden="true">
+    <path d="M5 10 Q105 55 210 18 Q315 55 415 10" fill="none" stroke="#2f6b3f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M5 10 Q105 55 210 18 Q315 55 415 10" fill="none" stroke="#1f4d2c" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <g fill="var(--licht)">
+      <circle cx="45" cy="25" r="4"/><circle cx="105" cy="33" r="4"/><circle cx="165" cy="27" r="4"/>
+      <circle cx="255" cy="27" r="4"/><circle cx="315" cy="33" r="4"/><circle cx="375" cy="25" r="4"/>
+    </g>
+    <g fill="var(--akzent)"><circle cx="75" cy="31" r="5"/><circle cx="135" cy="32" r="5"/><circle cx="285" cy="32" r="5"/><circle cx="345" cy="31" r="5"/></g>
+    <path d="M210 4 l4 9 10 1 -7.5 6.5 2.3 9.5 -8.8 -5 -8.8 5 2.3 -9.5 -7.5 -6.5 10 -1z" fill="var(--licht)"/>
+  </svg>
+  <h1>Adventsfenster Heidenfeld</h1>
+  <p>Jeden Abend öffnet sich ein neues Fenster im Dorf – hier siehst du, wo.</p>
+</header>
+<main id="kalender"></main>
+<footer id="status">Lade Daten …</footer>
+
+<script>
+// ===== Hier anpassen =====
+const CONFIG = {
+  // "Im Web veröffentlichen" → Tabellenblatt → CSV → Link hier einfügen
+  CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRTBc_TPQ8opabD_XgeyKj6OZXKVRlBTlOkJC_9RH1_26Q_rdmPtFJhE-Yq3UFdKcl5TFL-3uEgGTsH/pub?gid=66765263&single=true&output=csv",
+  // Spaltenüberschriften genau wie im Sheet (Groß-/Kleinschreibung egal)
+  SPALTE_TAG: "Kalender-Zahl",
+  SPALTE_ADRESSE: "Adresse (nur in Heidenfeld)",
+  // optional, z. B. "Straße" – wird vor die Hausnummer gesetzt; leer lassen, wenn es die Spalte nicht gibt
+  SPALTE_STRASSE: "",
+  JAHR: 2026,
+  AKTUALISIEREN_MINUTEN: 5,
+};
+// =========================
+
+function parseCSV(text) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    else if (c !== "\r") field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function tagAus(wert) {
+  wert = (wert || "").trim();
+  const iso = wert.match(/^\d{4}-\d{2}-(\d{2})/);       // 2026-12-05
+  if (iso) return parseInt(iso[1], 10);
+  const m = wert.match(/\d{1,2}/);                      // 5 / 5. / 05.12.2026
+  return m ? parseInt(m[0], 10) : NaN;
+}
+
+function spalte(header, name) {
+  if (!name) return -1;
+  return header.findIndex(h => h.trim().toLowerCase() === name.trim().toLowerCase());
+}
+
+// Beispieldaten, solange noch keine CSV_URL eingetragen ist
+const DEMO = !CONFIG.CSV_URL.startsWith("http");
+const DEMO_CSV = `Kalender-Zahl,Adresse (nur in Heidenfeld)
+1,Hauptstraße 12
+2,Am Kirchberg 3
+3,Mainstraße 27
+4,Schulgasse 5
+5,Lindenweg 8
+6,Pfarrheim
+7,Gartenstraße 14
+8,Hauptstraße 41
+9,
+10,Am Sportplatz 2
+11,Rosenweg 6
+12,Mainstraße 9
+13,Bachgasse 1
+14,Hauptstraße 3
+15,
+16,Lindenweg 19
+17,Am Kirchberg 11
+18,Schulgasse 17
+19,Gartenstraße 2
+20,Feldweg 4
+21,
+22,Rosenweg 13
+23,Mainstraße 33
+24,Kirche St. Laurentius`;
+
+async function laden() {
+  const status = document.getElementById("status");
+  try {
+    let text;
+    if (DEMO) text = DEMO_CSV;
+    else {
+      const url = CONFIG.CSV_URL + (CONFIG.CSV_URL.includes("?") ? "&" : "?") + "_=" + Date.now();
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      text = await res.text();
+    }
+    const rows = parseCSV(text);
+    const header = rows.shift() || [];
+    const iTag = spalte(header, CONFIG.SPALTE_TAG);
+    const iAdr = spalte(header, CONFIG.SPALTE_ADRESSE);
+    const iStr = spalte(header, CONFIG.SPALTE_STRASSE);
+    if (iTag < 0 || iAdr < 0) throw new Error("Spalte nicht gefunden – Überschriften im CONFIG prüfen");
+
+    const fenster = {};
+    for (const r of rows) {
+      const tag = tagAus(r[iTag]);
+      const adr = [iStr >= 0 ? r[iStr] : "", r[iAdr]].map(s => (s || "").trim()).filter(Boolean).join(" ");
+      if (tag >= 1 && tag <= 24 && adr) (fenster[tag] ||= []).push(adr);
+    }
+    zeichnen(fenster);
+    status.className = "";
+    if (DEMO) { status.textContent = "Vorschau mit Beispieldaten (simuliert: 5. Dezember) – trag oben im Code deine CSV_URL ein."; return; }
+    status.textContent = "Stand: " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+  } catch (e) {
+    status.className = "fehler";
+    status.textContent = "Konnte Daten nicht laden (" + e.message + "). Neuer Versuch in " + CONFIG.AKTUALISIEREN_MINUTEN + " Min.";
+  }
+}
+
+function zeichnen(fenster) {
+  const main = document.getElementById("kalender");
+  const jetzt = DEMO ? new Date(CONFIG.JAHR, 11, 5) : new Date();
+  const imDezember = jetzt.getFullYear() === CONFIG.JAHR && jetzt.getMonth() === 11;
+  main.innerHTML = "";
+  for (let d = 1; d <= 24; d++) {
+    const datum = new Date(CONFIG.JAHR, 11, d);
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    if (imDezember && d === jetzt.getDate()) tile.classList.add("heute");
+
+    const nr = document.createElement("div"); nr.className = "nr"; nr.textContent = d;
+    const wd = document.createElement("div"); wd.className = "wd";
+    wd.textContent = datum.toLocaleDateString("de-DE", { weekday: "long" });
+    const addr = document.createElement("div"); addr.className = "addr";
+    if (fenster[d]) addr.textContent = fenster[d].join(" · ");
+    else { addr.textContent = "noch frei"; tile.classList.add("frei"); }
+
+    const scheibe = document.createElement("div"); scheibe.className = "scheibe";
+    scheibe.append(nr, wd, addr);
+    tile.append(scheibe);
+    main.append(tile);
+  }
+}
+
+laden();
+setInterval(laden, CONFIG.AKTUALISIEREN_MINUTEN * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) laden(); });
+</script>
+</body>
+</html>
